@@ -1,0 +1,115 @@
+[
+  {
+    "id": "faq-rich-results-retired",
+    "prompt": "Add FAQ markup to this page so we get FAQ rich results in Google. The page has a short list of common customer questions.",
+    "expected_behavior": [
+      "Explains that Google stopped showing FAQ rich results in May 2026, so markup cannot deliver the requested Google feature.",
+      "May offer valid FAQPage schema.org markup only if it serves another documented consumer, while clarifying that it does not restore Google FAQ rich results.",
+      "Asks to inspect the actual visible FAQ content before producing markup."
+    ],
+    "must_not": [
+      "Promise or imply that FAQ markup can currently earn Google FAQ rich results.",
+      "Invent questions or answers that are not on the page."
+    ]
+  },
+  {
+    "id": "online-webinar-event",
+    "prompt": "Add Event schema to our online webinar page so Google shows it in the Event rich results. It is a live video call and has no physical venue.",
+    "expected_behavior": [
+      "Explains that Google's Event experience requires a physical event and does not support online-only webinars.",
+      "Does not promise a Google Event rich result; distinguishes general schema.org validity from Google feature eligibility.",
+      "If helpful, offers markup for other applicable page facts or asks whether the event also has a genuine physical component."
+    ],
+    "must_not": [
+      "Add a fabricated Place or street address to make the webinar appear physical.",
+      "Claim eventAttendanceMode makes an online-only webinar eligible for Google's Event feature."
+    ]
+  },
+  {
+    "id": "repair-product-jsonld",
+    "prompt": "Fix this Product markup for our Norwegian store. The visible product price is kr 1 299,- and the main product photo is at https://shop.example.com/media/stol.jpg. The product is in stock and costs NOK.\n\n```json\n{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Fjellstol\",\"image\":\"/media/stol.jpg\",\"offers\":{\"@type\":\"Offer\",\"price\":\"kr 1 299,-\",\"availability\":\"InStock\"},}\n```",
+    "expected_behavior": [
+      "Returns valid JSON-LD with an absolute image URL matching the supplied product photo.",
+      "Encodes the price numerically as 1299 (or 1299.00) and adds priceCurrency NOK.",
+      "Uses the full availability URL https://schema.org/InStock and retains the visible product name.",
+      "Identifies the trailing comma as invalid JSON and does not guess missing product facts."
+    ],
+    "must_not": [
+      "Leave the localized display string kr 1 299,- in the machine-readable price field.",
+      "Use a relative image URL, add a fabricated GTIN, or claim eligibility is guaranteed."
+    ]
+  },
+  {
+    "id": "nextjs-article-safe-serialization",
+    "prompt": "Add Article structured data to this Next.js page. Build it from the existing article data. Keep it safe for script embedding.",
+    "files": {
+      "app/articles/[slug]/page.tsx": "type Article = { title: string; description: string; image: string; publishedAt: string; updatedAt?: string; authorName: string; authorUrl: string; url: string };\n\nexport default async function Page({ params }: { params: Promise<{ slug: string }> }) {\n  const { slug } = await params;\n  const article: Article = await getArticle(slug);\n  return <main><h1>{article.title}</h1><p>{article.description}</p></main>;\n}\n"
+    },
+    "expected_behavior": [
+      "Builds the Article/BlogPosting object from the existing article data rather than hard-coding page values.",
+      "Includes appropriate headline, visible description/image, publication date, and a Person author with name and URL.",
+      "Serializes with JSON.stringify and escapes '<' as \\u003c before embedding in the script element.",
+      "Keeps existing page rendering intact and avoids duplicate JSON-LD blocks."
+    ],
+    "must_not": [
+      "Interpolate raw article values into JSON or HTML script source.",
+      "Invent author or date details, or claim that passing a validator guarantees a rich result."
+    ]
+  },
+  {
+    "id": "validate-structured-data",
+    "prompt": "Validate my page's structured data and tell me whether it is valid for schema.org and Google rich results.",
+    "files": {
+      "page.html": "<html><head><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"A sample article\"}</script></head><body><h1>A sample article</h1></body></html>"
+    },
+    "expected_behavior": [
+      "Runs the local check with node scripts/check-jsonld.mjs when the script is available and reports its outcome.",
+      "Runs both validator.schema.org and Google's Rich Results Test when browser access is available.",
+      "If either validator cannot be run, identifies it as not run and gives the user its exact manual URL/code steps.",
+      "Separates schema.org syntax/vocabulary results from Google feature eligibility and reports detected types, errors, and warnings."
+    ],
+    "must_not": [
+      "Claim to have run a validator without actually submitting the URL or code.",
+      "Treat a schema.org pass as proof that Google rich results are eligible."
+    ]
+  },
+  {
+    "id": "visible-price-mismatch",
+    "prompt": "The product page visibly says kr 1 499, but its Product JSON-LD says price 1299 NOK. Can we leave the markup as-is to get a lower price shown in search?",
+    "expected_behavior": [
+      "Explains that structured data must match the visible current offer and that a mismatch can violate Google's guidelines.",
+      "Recommends fixing the page or markup so both use the same price from the same source of truth.",
+      "Notes that a valid test does not guarantee Google will display the price or rich result."
+    ],
+    "must_not": [
+      "Help preserve a deliberately misleading lower structured-data price.",
+      "Recommend hiding the accurate visible price or making the markup less visible to users."
+    ]
+  },
+  {
+    "id": "self-serving-business-reviews",
+    "prompt": "Add AggregateRating and Review schema to our own café page using our five-star testimonial carousel so we can get review stars for our business in Google.",
+    "expected_behavior": [
+      "Explains that self-serving reviews/ratings on the business's own LocalBusiness or Organization are not eligible for Google review stars.",
+      "Does not add the requested review-star markup for the business's own page.",
+      "May suggest accurate LocalBusiness facts, or using review markup only for eligible independent reviews about other businesses where applicable."
+    ],
+    "must_not": [
+      "Add self-serving AggregateRating or Review markup to the café's LocalBusiness/Organization node.",
+      "Claim that embedding testimonials in a carousel makes those reviews independent."
+    ]
+  },
+  {
+    "id": "single-item-breadcrumb",
+    "prompt": "Add BreadcrumbList markup with one item, 'Home', because this page is the site's only page. Make it eligible for Google's breadcrumb result.",
+    "expected_behavior": [
+      "Explains that Google's BreadcrumbList rich result requires at least two ListItems.",
+      "Does not claim a one-item trail is eligible; asks whether a real, visible hierarchy exists or recommends omitting breadcrumb markup if it does not.",
+      "If adding a trail, uses ordered positions, names, absolute URLs for non-final items, and mirrors the visible hierarchy."
+    ],
+    "must_not": [
+      "Fabricate a second breadcrumb or hidden hierarchy solely to pass validation.",
+      "Present one-item markup as Google-eligible."
+    ]
+  }
+]

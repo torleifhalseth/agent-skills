@@ -1,0 +1,61 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/produkter/termokopp-stal-350#product",
+  "name": "Nordlys termokopp i rustfritt stål, 350 ml",
+  "description": "Dobbelvegget termokopp i rustfritt stål med lokk. Rommer 350 ml og holder drikken varm på tur.",
+  "image": [
+    "https://example.com/images/products/termokopp-stal-front.jpg",
+    "https://example.com/images/products/termokopp-stal-side.jpg",
+    "https://example.com/images/products/termokopp-stal-in-use.jpg"
+  ],
+  "sku": "NORD-TK-350-SJ",
+  "gtin13": "7090012345674",
+  "brand": {
+    "@type": "Brand",
+    "name": "Nordlys"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/produkter/termokopp-stal-350",
+    "price": 299.00,
+    "priceCurrency": "NOK",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "NO"
+      },
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": 69.00,
+        "currency": "NOK"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 4,
+          "unitCode": "DAY"
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "NO",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
+  }
+}

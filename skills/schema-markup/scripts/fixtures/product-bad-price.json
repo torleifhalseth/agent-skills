@@ -1,0 +1,11 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Desk Lamp",
+  "image": "https://example.test/lamp.jpg",
+  "offers": {
+    "@type": "Offer",
+    "price": "$1,299.00",
+    "priceCurrency": "USD"
+  }
+}

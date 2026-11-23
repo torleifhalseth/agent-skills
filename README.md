@@ -16,6 +16,12 @@ Implement or review web interfaces for accessibility, responsive behavior, inter
 
 See [`skills/frontend-code/SKILL.md`](skills/frontend-code/SKILL.md).
 
+### `schema-markup`
+
+Define schema.org structured data as JSON-LD and verify it with a local check script, the Schema Markup Validator, and Google Rich Results Test. Includes Google rich result requirements as data, validated templates, and eval prompts.
+
+See [`skills/schema-markup/SKILL.md`](skills/schema-markup/SKILL.md).
+
 ### `norwegian-writing`
 
 Norwegian writing guidance based on official spelling and grammar rules from Språkrådet.

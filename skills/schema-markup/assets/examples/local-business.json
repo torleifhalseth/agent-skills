@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://example.com/steder/fjordlys-kafe#restaurant",
+  "name": "Fjordlys Kafé",
+  "url": "https://example.com/steder/fjordlys-kafe",
+  "image": [
+    "https://example.com/images/locations/fjordlys-kafe-front.jpg",
+    "https://example.com/images/locations/fjordlys-kafe-interior.jpg"
+  ],
+  "telephone": "+47 22 00 12 34",
+  "priceRange": "NOK 80–220",
+  "servesCuisine": [
+    "Nordisk",
+    "Kaffe og bakst"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Storgata 14",
+    "addressLocality": "Oslo",
+    "postalCode": "0184",
+    "addressCountry": "NO"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 59.91438,
+    "longitude": 10.75023
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday"
+      ],
+      "opens": "07:00:00",
+      "closes": "17:00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "https://schema.org/Saturday",
+      "opens": "08:00:00",
+      "closes": "16:00:00"
+    }
+  ]
+}

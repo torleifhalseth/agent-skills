@@ -39,7 +39,17 @@ bash scripts/test-generate-skill.sh
 bash scripts/test-scrape-chrome.sh
 ```
 
-When changing generated skill content, also run `bash scripts/generate-skill.sh` and inspect the resulting diff. For other skills, run their documented checks and verify that referenced files exist.
+When changing generated skill content, also run `bash scripts/generate-skill.sh` and inspect the resulting diff.
+
+For `schema-markup`, run:
+
+```bash
+cd skills/schema-markup
+node scripts/generate-types-table.mjs --check
+node --test scripts/test-check-jsonld.mjs
+```
+
+For other skills, run their documented checks and verify that referenced files exist.
 
 ## Commit Conventions
 

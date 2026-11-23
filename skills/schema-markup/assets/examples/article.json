@@ -1,0 +1,73 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#organization",
+      "name": "Nordlys Media AS",
+      "url": "https://example.com/",
+      "logo": "https://example.com/images/nordlys-logo.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "url": "https://example.com/",
+      "name": "Nordlys",
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://example.com/forfattere/maja-berg#person",
+      "name": "Maja Berg",
+      "url": "https://example.com/forfattere/maja-berg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://example.com/journal/kaffetrender-2026#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hjem",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Journal",
+          "item": "https://example.com/journal"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kaffetrendene i 2026"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://example.com/journal/kaffetrender-2026#article",
+      "mainEntityOfPage": {
+        "@id": "https://example.com/journal/kaffetrender-2026"
+      },
+      "headline": "Kaffetrendene som former 2026",
+      "description": "En redaksjonell gjennomgang av nye kaffevaner, bryggemetoder og lokale brennerier.",
+      "image": [
+        "https://example.com/images/journal/kaffetrender-2026-1x1.jpg",
+        "https://example.com/images/journal/kaffetrender-2026-4x3.jpg",
+        "https://example.com/images/journal/kaffetrender-2026-16x9.jpg"
+      ],
+      "datePublished": "2026-11-18T09:00:00+01:00",
+      "dateModified": "2026-11-21T11:30:00+01:00",
+      "author": {
+        "@id": "https://example.com/forfattere/maja-berg#person"
+      },
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      },
+      "inLanguage": "nb-NO"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Common types and key properties
+
+Verified against Google's feature guides in November 2026. Google requirements change, so confirm against the linked guide and [Google's Search Central updates](https://developers.google.com/search/updates) before relying on this list. Properties not listed here can still be valid schema.org; see the type page on [schema.org](https://schema.org/docs/full.html). Google does not require every recommended property; add those the page content supports.
+
+<!-- BEGIN GENERATED: scripts/generate-types-table.mjs -->
+| Type | Use for | Google required | Commonly recommended | Restrictions |
+| --- | --- | --- | --- | --- |
+| [`Article`, `NewsArticle`, `BlogPosting`](https://developers.google.com/search/docs/appearance/structured-data/article) | Editorial content | None | `headline`, `image`, `datePublished`, `dateModified`, `author` (`Person` or `Organization` with `name` and `url` or `sameAs`) | — |
+| [`Product` — product snippets](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) | Product pages without direct purchase, such as reviews | `name`; one of `offers`, `review`, or `aggregateRating`. An `Offer` needs `price` (or `priceSpecification.price`); an `AggregateOffer` needs `lowPrice` and `priceCurrency` | `offers.availability`, `offers.priceCurrency` | The page must focus on one product or its variants |
+| [`Product` — merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) | Product pages where customers can buy from the site | `name`, `image`, `offers` (an `Offer`, not `AggregateOffer`, with `price` greater than zero or `priceSpecification.price`, and `priceCurrency`) | `description`, `sku`, a GTIN (`gtin`, `gtin13`, etc.), `brand.name`, `offers.availability`, `offers.priceValidUntil` | Purchase must be possible on the page; offers must be an Offer, not an AggregateOffer; hasAdultConsideration is required for adult-oriented products |
+| [`BreadcrumbList`](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) | Site hierarchy | `itemListElement` with at least two `ListItem`s. Each needs `position`; `name` (unless `item` is a named Thing); and `item` (except on the last item) | — | At least two ListItems; each needs position and name (unless item is a named Thing), and item except on the last item |
+| [`Organization`](https://developers.google.com/search/docs/appearance/structured-data/organization) | Home or about page | None | `name`, `alternateName`, `url`, `logo`, `sameAs`, `contactPoint`, `address`, `telephone` | Place on the home page or a single page about the organization, not every page |
+| [`LocalBusiness`](https://developers.google.com/search/docs/appearance/structured-data/local-business) | Physical business locations | `name`, `address` (`PostalAddress`) | `geo`, `openingHoursSpecification`, `telephone`, `url`, `priceRange` (under 100 characters) | Use the most specific LocalBusiness subtype |
+| [`Event`](https://developers.google.com/search/docs/appearance/structured-data/event) | Public events at a physical location | `name`, `startDate`, `location` (`Place` with `address` as `PostalAddress`) | `location.name`, `description`, `endDate`, `eventStatus`, `image`, `offers`, `organizer`, `performer`, `previousStartDate` (when rescheduled) | Must be publicly bookable and physical; Google no longer supports online-event properties such as eventAttendanceMode |
+| [`Recipe`](https://developers.google.com/search/docs/appearance/structured-data/recipe) | Recipes | `name`, `image` | `recipeIngredient`, `recipeInstructions`, `totalTime`, `nutrition.calories` (requires `recipeYield`), `aggregateRating`, `author` | — |
+| [`JobPosting`](https://developers.google.com/search/docs/appearance/structured-data/job-posting) | Single job listing pages | `title`, `description`, `datePosted`, `hiringOrganization`, `jobLocation`. For fully remote jobs, use `jobLocationType: "TELECOMMUTE"` with `applicantLocationRequirements`; `jobLocation` can then be omitted if there is no physical work location | `validThrough` (required if the posting expires), `employmentType`, `baseSalary` (employers only) | Remove or expire postings that are no longer open |
+| [`VideoObject`](https://developers.google.com/search/docs/appearance/structured-data/video) | Pages where the video can be watched | `name`, `thumbnailUrl`, `uploadDate` | `description`, `duration`, `contentUrl` (preferred), `embedUrl`, `creator` or `author` | — |
+| [`SoftwareApplication`](https://developers.google.com/search/docs/appearance/structured-data/software-app) | App pages | `name`, `offers.price`; one of `aggregateRating` or `review` | `applicationCategory`, `operatingSystem`, `offers.priceCurrency` (when price is above zero) | VideoGame alone does not qualify; co-type it with another application type |
+| [`WebSite`](https://developers.google.com/search/docs/appearance/site-names) | Site name in search results | `name`; `url` | `alternateName` | Only on the home page of a domain or subdomain, not subdirectories |
+
+## No longer shown as Google rich results
+
+- **`FAQPage`**: FAQ rich results stopped appearing in May 2026. The markup remains valid schema.org.
+- **`HowTo`**: HowTo rich results were deprecated in 2023. `HowToStep` is still used in `Recipe.recipeInstructions`.
+<!-- END GENERATED: scripts/generate-types-table.mjs -->
+
+Source: [Google Search Central updates](https://developers.google.com/search/updates).
