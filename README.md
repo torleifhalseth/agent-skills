@@ -4,6 +4,18 @@ A collection of [Agent Skills](https://agentskills.io/) for AI agents. Each skil
 
 ## Available skills
 
+### `design-decision-record`
+
+Record a user-facing design choice: when a pattern applies, which exceptions matter, and why it was chosen over the alternatives.
+
+See [`skills/design-decision-record/SKILL.md`](skills/design-decision-record/SKILL.md).
+
+### `architecture-decision-record`
+
+Record a technical choice that future maintainers need to understand, including its constraints, alternatives, and consequences. Follow the project's own ADR format when one exists.
+
+See [`skills/architecture-decision-record/SKILL.md`](skills/architecture-decision-record/SKILL.md).
+
 ### `frontend-design`
 
 Define the visual direction for a new interface or redesign. Turn the brief into a layout, type scale, palette, and clear visual hierarchy.
